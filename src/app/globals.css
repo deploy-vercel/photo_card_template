@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b0f14;
+  --foreground: #e8edf3;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Bengali font families (CSS variables come from next/font in src/lib/fonts.ts) */
+  --font-sans: var(--nf-hind), "Noto Sans Bengali", system-ui, sans-serif;
+  --font-hind: var(--nf-hind), "Noto Sans Bengali", sans-serif;
+  --font-anek: var(--nf-anek), var(--nf-hind), sans-serif;
+  --font-baloo: var(--nf-baloo), var(--nf-hind), sans-serif;
+  --font-galada: var(--nf-galada), var(--nf-hind), sans-serif;
+  --font-serif-bn: var(--nf-serif-bn), serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* ---------- Card helpers (used inside exported templates) ---------- */
+.card-root {
+  /* Bengali needs generous vertical metrics – keep shaping/kerning on */
+  font-kerning: normal;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card-root * {
+  box-sizing: border-box;
+}
+
+.bn-pre {
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.bn-balance {
+  text-wrap: balance;
+}
+
+.hl-box {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- Studio UI helpers ---------- */
+.range-input {
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #10b981, #0ea5e9);
+  outline: none;
+}
+
+.range-input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid #10b981;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.range-input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid #10b981;
+  cursor: pointer;
+}
+
+.studio-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
