@@ -1,4 +1,13 @@
 import type { TemplateMeta } from "@/lib/types";
+import { ALERT_H, ALERT_W, BlueAlertCard } from "./BlueAlertCard";
+import { BLUECARD_H, BLUECARD_W, BlueCardCard } from "./BlueCardCard";
+import { FINANCE_H, FINANCE_W, GreenFinanceCard } from "./GreenFinanceCard";
+import { FLOWER_H, FLOWER_W, GreenFlowerCard } from "./GreenFlowerCard";
+import { IVORY_H, IVORY_W, IvoryQuoteCard } from "./IvoryQuoteCard";
+import { MAROON_H, MAROON_W, MaroonGlobeCard } from "./MaroonGlobeCard";
+import { COURT_H, COURT_W, NavyCourtCard } from "./NavyCourtCard";
+import { HEX_H, HEX_W, RedHexCard } from "./RedHexCard";
+import { WHITERED_H, WHITERED_W, WhiteRedCard } from "./WhiteRedCard";
 import { CRIMSON_H, CRIMSON_W, CrimsonQuoteCard } from "./CrimsonQuoteCard";
 import { BUBBLE_H, BUBBLE_W, GreenBubbleCard } from "./GreenBubbleCard";
 import { NAVY_H, NAVY_W, NavySunsetCard } from "./NavySunsetCard";
@@ -60,5 +69,104 @@ export const TEMPLATES: TemplateMeta[] = [
     accent: "#22c55e",
     supportsCutout: true,
     Component: GreenBubbleCard,
+  },
+  {
+    id: "maroon-globe",
+    name: "মেরুন গ্লোব",
+    description: "মেরুন গ্লোব গ্রিড, সাদা কোট ব্যাজ ও শিরোনাম ব্যান্ড",
+    width: MAROON_W,
+    height: MAROON_H,
+    ratioLabel: "৪:৫",
+    accent: "#9f1239",
+    supportsCutout: true,
+    Component: MaroonGlobeCard,
+  },
+  {
+    id: "blue-card",
+    name: "নীল ঘোষণা",
+    description: "গাঢ় নীল মঞ্চ, হলুদ শিরোনাম ও কমলা বৃত্তে ছবি",
+    width: BLUECARD_W,
+    height: BLUECARD_H,
+    ratioLabel: "৭:৮",
+    accent: "#0ea5e9",
+    supportsCutout: true,
+    Component: BlueCardCard,
+  },
+  {
+    id: "ivory-quote",
+    name: "আইভরি উক্তি",
+    description: "জ্যামিতিক আইভরি কাগজ, নীল উক্তি ও মাঝখানে বড় ছবি",
+    width: IVORY_W,
+    height: IVORY_H,
+    ratioLabel: "৪:৫",
+    accent: "#2563eb",
+    supportsCutout: true,
+    Component: IvoryQuoteCard,
+  },
+  {
+    id: "blue-alert",
+    name: "নীল সতর্কবার্তা",
+    description: "রাজকীয় নীল, হলুদ কোট ট্যাব ও আন্ডারলাইন করা মূল বাক্য",
+    width: ALERT_W,
+    height: ALERT_H,
+    ratioLabel: "৪:৫",
+    accent: "#facc15",
+    supportsCutout: true,
+    Component: BlueAlertCard,
+  },
+  {
+    id: "navy-court",
+    name: "নেভি আদালত",
+    description: "গাঢ় নেভি, কোট বাবল, বড় ছবি ও কাত করা প্রতিষ্ঠানের ছবি",
+    width: COURT_W,
+    height: COURT_H,
+    ratioLabel: "৪:৫",
+    accent: "#38bdf8",
+    supportsCutout: true,
+    Component: NavyCourtCard,
+  },
+  {
+    id: "red-hex",
+    name: "লাল ষড়ভুজ",
+    description: "লাল গ্রেডিয়েন্ট, ষড়ভুজ ফ্রেমে ছবি ও সাদা হাইলাইট ব্লক",
+    width: HEX_W,
+    height: HEX_H,
+    ratioLabel: "৪:৫",
+    accent: "#e11d48",
+    supportsCutout: true,
+    Component: RedHexCard,
+  },
+  {
+    id: "green-finance",
+    name: "সবুজ হিসাব",
+    description: "সবুজ গ্রিড কাগজ, গাঢ় লেবেল, সোনালি হাইলাইট ও আঙুল তোলা ছবি",
+    width: FINANCE_W,
+    height: FINANCE_H,
+    ratioLabel: "৪:৫",
+    accent: "#10b981",
+    supportsCutout: true,
+    Component: GreenFinanceCard,
+  },
+  {
+    id: "white-red",
+    name: "সাদা-লাল সংবাদ",
+    description: "সাদা সংবাদপত্র ধাঁচ, লাল হাইলাইট ও বাঁকা লাল জনসমুদ্র",
+    width: WHITERED_W,
+    height: WHITERED_H,
+    ratioLabel: "৭:৮",
+    accent: "#ef4444",
+    supportsCutout: true,
+    Component: WhiteRedCard,
+  },
+  {
+    id: "green-flower",
+    name: "সবুজ ফুল",
+    description: "সাদা থেকে সবুজ ফেড, লাল-কালো উক্তি, জনসমুদ্র ও ফুল",
+    width: FLOWER_W,
+    height: FLOWER_H,
+    ratioLabel: "৪:৫",
+    accent: "#16a34a",
+    supportsCutout: true,
+    Component: GreenFlowerCard,
   },
 ];

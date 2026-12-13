@@ -4,7 +4,7 @@ export const DEFAULT_DESIGNATION = "মেয়র প্রার্থী";
 export const DEFAULT_AREA = "মাধবদী পৌরসভা";
 
 export const DEFAULT_CONTENT: CardContent = {
-  name: "মুহা. আমিনুল হক (আমিন)",
+  name: "মুহা. আমিনুল হক",
   designation: DEFAULT_DESIGNATION,
   area: DEFAULT_AREA,
   message:

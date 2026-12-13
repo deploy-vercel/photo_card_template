@@ -37,7 +37,7 @@ export function ControlsPanel({ s }: { s: StudioState }) {
           value={data.content.name}
           onChange={s.setContent("name")}
           max={LIMITS.name}
-          placeholder="যেমন: মুহা. আমিনুল হক (আমিন)"
+          placeholder="যেমন: মুহা. আমিনুল হক"
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <TextField

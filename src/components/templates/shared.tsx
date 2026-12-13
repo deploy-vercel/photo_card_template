@@ -158,3 +158,16 @@ export function PersonSilhouette({ color }: { color: string }) {
 export function svgId(raw: string, suffix: string) {
   return `${raw.replace(/[^a-zA-Z0-9_-]/g, "")}-${suffix}`;
 }
+
+/**
+ * Splits a message into an optional headline (first line) and the rest – only
+ * when the user typed more than one line. The text itself is never modified.
+ */
+export function splitHeadline(message: string): { head: string | null; body: string } {
+  const lines = message.split("\n");
+  if (lines.length > 1 && lines[0].trim()) {
+    const body = lines.slice(1).join("\n").replace(/^\s*\n/, "");
+    if (body.trim()) return { head: lines[0], body };
+  }
+  return { head: null, body: message };
+}

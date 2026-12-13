@@ -41,7 +41,7 @@ export function Studio() {
             <div>
               <h2 className="text-lg font-bold text-white">সব ডিজাইন</h2>
               <p className="text-xs text-slate-400">
-                একই ছবি ও লেখা দিয়ে ৫টি ডিজাইন – যেকোনোটিতে ক্লিক করে বড় প্রিভিউ দেখুন
+                একই ছবি ও লেখা দিয়ে {toBn(s.templates.length)}টি ডিজাইন – যেকোনোটিতে ক্লিক করে বড় প্রিভিউ দেখুন
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">

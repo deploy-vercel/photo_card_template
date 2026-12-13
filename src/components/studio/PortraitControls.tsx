@@ -53,7 +53,7 @@ export function PortraitControls({ adjust, cutout, disabled, onAdjust, onCutout 
         checked={cutout}
         onChange={onCutout}
         label="কাট-আউট মোড (স্বচ্ছ PNG)"
-        hint="ব্যাকগ্রাউন্ড ছাড়া ছবি হলে চালু রাখুন – টেমপ্লেট ৪ ও ৫-এ পূর্ণ অবয়ব দেখাবে"
+        hint="ব্যাকগ্রাউন্ড ছাড়া ছবি হলে চালু রাখুন – টেমপ্লেট ৪ থেকে ১৪-তে পূর্ণ অবয়ব দেখাবে"
       />
     </div>
   );
