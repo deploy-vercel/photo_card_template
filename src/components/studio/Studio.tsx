@@ -1,92 +1,98 @@
 "use client";
 
+import { useEffect } from "react";
 import { ControlsPanel } from "./ControlsPanel";
-import { LivePreview } from "./LivePreview";
-import { TemplateGallery } from "./TemplateGallery";
-import { toBn, useStudio } from "./useStudio";
+import { PreviewPanel } from "./PreviewPanel";
+import { StudioHeader } from "./StudioHeader";
+import { TemplatesPanel } from "./TemplatesPanel";
+import { useStudio } from "./useStudio";
 
 export function Studio() {
   const s = useStudio();
-  const allChecked = s.checked.size === s.templates.length;
+  const { status, clearStatus, stepActive } = s;
+
+  // ← / → switch the active design (ignored while typing)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
+      if (e.key === "ArrowRight") stepActive(1);
+      if (e.key === "ArrowLeft") stepActive(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  // auto-hide the toast
+  useEffect(() => {
+    if (!status) return;
+    const t = setTimeout(clearStatus, 4500);
+    return () => clearTimeout(t);
+  }, [status, clearStatus]);
 
   return (
-    <div className="mx-auto grid w-full max-w-[1600px] gap-5 px-3 pb-16 pt-5 sm:px-5 lg:grid-cols-[400px_minmax(0,1fr)] xl:gap-7">
-      <aside className="studio-scroll space-y-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto lg:pr-1">
-        <ControlsPanel s={s} />
-      </aside>
+    <div className="flex min-h-screen flex-col">
+      <StudioHeader s={s} />
 
-      <main className="min-w-0 space-y-6">
-        {/* ---------- live preview ---------- */}
-        <section className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-transparent p-3 sm:p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold text-emerald-300">লাইভ প্রিভিউ</p>
-              <h2 className="text-lg font-bold text-white">{s.activeTemplate.name}</h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => s.download([s.activeTemplate.id])}
-              disabled={s.busyId !== null}
-              className="rounded-xl bg-gradient-to-r from-emerald-400 to-sky-400 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
-            >
-              {s.busyId === s.activeTemplate.id ? "তৈরি হচ্ছে…" : "এই ডিজাইন PNG ডাউনলোড"}
-            </button>
-          </div>
-          <LivePreview template={s.activeTemplate} data={s.data} onAdjust={s.setAdjust} />
-        </section>
+      {/* controls | preview | templates (stacks on small screens) */}
+      <div className="mx-auto grid w-full max-w-[1800px] flex-1 gap-4 px-3 pb-16 pt-4 sm:px-5 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)_400px] xl:gap-5 2xl:grid-cols-[360px_minmax(0,1fr)_440px]">
+        <aside className="studio-scroll order-2 space-y-4 lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-[76px] lg:max-h-[calc(100vh-92px)] lg:self-start lg:overflow-y-auto lg:pr-1 xl:row-span-1">
+          <ControlsPanel s={s} />
+        </aside>
 
-        {/* ---------- all designs ---------- */}
-        <section>
-          <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="text-lg font-bold text-white">সব ডিজাইন</h2>
-              <p className="text-xs text-slate-400">
-                একই ছবি ও লেখা দিয়ে {toBn(s.templates.length)}টি ডিজাইন – যেকোনোটিতে ক্লিক করে বড় প্রিভিউ দেখুন
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={s.toggleAll}
-                className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-300 ring-1 ring-white/15 hover:bg-white/5"
-              >
-                {allChecked ? "সব বাদ দিন" : "সব বাছাই"}
-              </button>
-              <button
-                type="button"
-                onClick={() => s.download(s.selectedIds)}
-                disabled={s.busyId !== null || s.selectedIds.length === 0}
-                className="rounded-lg bg-white px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                বাছাইকৃত {toBn(s.selectedIds.length)}টি ডাউনলোড
-              </button>
-            </div>
-          </div>
-          {s.status && (
-            <p
-              role="status"
-              className={`mb-3 rounded-lg px-3 py-2 text-sm ${
-                s.status.kind === "ok"
-                  ? "bg-emerald-500/10 text-emerald-300"
-                  : "bg-rose-500/10 text-rose-300"
-              }`}
-            >
-              {s.status.text}
-            </p>
-          )}
-          <TemplateGallery
-            templates={s.templates}
-            data={s.data}
-            activeId={s.activeId}
-            checked={s.checked}
-            busyId={s.busyId}
-            registerNode={s.registerNode}
-            onSelect={s.setActiveId}
-            onToggleCheck={s.toggleCheck}
-            onDownload={(id) => s.download([id])}
-          />
+        <main className="order-1 min-w-0 lg:order-none lg:col-start-2 lg:row-start-1 xl:sticky xl:top-[76px] xl:self-start">
+          <PreviewPanel s={s} />
+        </main>
+
+        <section className="order-3 min-w-0 lg:order-none lg:col-start-2 lg:row-start-2 xl:col-start-3 xl:row-start-1 xl:sticky xl:top-[76px] xl:self-start">
+          <TemplatesPanel s={s} />
         </section>
-      </main>
+      </div>
+
+      <footer className="border-t border-white/10 bg-white/[0.02]">
+        <div className="mx-auto flex w-full max-w-[1800px] flex-col items-center justify-between gap-2 px-3 py-5 text-center sm:flex-row sm:px-5 sm:text-left">
+          <p className="text-xs text-slate-500">
+            © নির্বাচনী ফটোকার্ড স্টুডিও · সর্বস্বত্ব সংরক্ষিত
+          </p>
+          <p className="flex items-center gap-1.5 text-sm text-slate-400">
+            <span>Designed &amp; Developed by</span>
+            <a
+              href="https://sazzadadib.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Sazzad Hossain – developer portfolio (opens in a new tab)"
+              className="group inline-flex items-center gap-1 font-semibold text-emerald-300 transition hover:text-sky-300"
+            >
+              <span className="bg-gradient-to-r from-emerald-300 to-sky-300 bg-clip-text text-transparent transition group-hover:brightness-125">
+                Sazzad Hossain
+              </span>
+              <svg
+                viewBox="0 0 24 24"
+                className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.2}
+              >
+                <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+          </p>
+        </div>
+      </footer>
+
+      {s.status && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-4">
+          <p
+            role="status"
+            className={`pointer-events-auto rounded-xl px-4 py-3 text-sm font-semibold shadow-2xl backdrop-blur ${
+              s.status.kind === "ok" ? "bg-emerald-500/90 text-slate-950" : "bg-rose-500/90 text-white"
+            }`}
+          >
+            {s.status.kind === "ok" ? "✓ " : "⚠ "}
+            {s.status.text}
+          </p>
+        </div>
+      )}
     </div>
   );
 }

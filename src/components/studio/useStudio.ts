@@ -99,6 +99,14 @@ export function useStudio() {
     }
   };
 
+  const clearStatus = useCallback(() => setStatus(null), []);
+
+  const stepActive = (delta: number) => {
+    const index = TEMPLATES.findIndex((t) => t.id === activeId);
+    const next = (index + delta + TEMPLATES.length) % TEMPLATES.length;
+    setActiveId(TEMPLATES[next].id);
+  };
+
   const toggleCheck = (id: string) =>
     setChecked((prev) => {
       const next = new Set(prev);
@@ -121,6 +129,8 @@ export function useStudio() {
     selectedIds,
     busyId,
     status,
+    clearStatus,
+    stepActive,
     setActiveId,
     setContent,
     setAdjust,
