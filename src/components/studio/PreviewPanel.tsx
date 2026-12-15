@@ -10,7 +10,7 @@ type StudioState = ReturnType<typeof useStudio>;
 export function PreviewPanel({ s }: { s: StudioState }) {
   const index = s.templates.findIndex((t) => t.id === s.activeId);
   const navBtn =
-    "flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10";
+    "flex h-10 w-10 items-center justify-center sm:h-9 sm:w-9 rounded-lg bg-white/5 text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10";
   return (
     <section className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-3 shadow-xl shadow-black/30 sm:p-5">
       <div className="mb-4 flex items-center justify-between gap-3">

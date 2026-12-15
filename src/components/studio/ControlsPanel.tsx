@@ -3,6 +3,7 @@
 import { LIMITS } from "@/lib/defaults";
 import { Section, Slider, TextField } from "./Fields";
 import { ImageDrop } from "./ImageDrop";
+import { ImageLibrary } from "./ImageLibrary";
 import { MessageField } from "./MessageField";
 import { PortraitControls } from "./PortraitControls";
 import { toBn, type useStudio } from "./useStudio";
@@ -22,6 +23,7 @@ export function ControlsPanel({ s }: { s: StudioState }) {
           onFile={s.uploadPortrait}
           onClear={s.clearPortrait}
         />
+        <ImageLibrary selectedName={data.portrait?.fileName} onPick={s.uploadPortrait} />
         <PortraitControls
           adjust={data.adjust}
           cutout={data.cutout}
@@ -79,6 +81,7 @@ export function ControlsPanel({ s }: { s: StudioState }) {
           onClear={s.clearContext}
           accent="sky"
         />
+        <ImageLibrary selectedName={data.context?.fileName} onPick={s.uploadContext} accent="sky" />
         {data.context ? (
           <Slider
             label="ব্যাকগ্রাউন্ড ছবির দৃশ্যমানতা"

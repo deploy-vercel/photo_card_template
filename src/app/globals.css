@@ -19,12 +19,56 @@
 
 html {
   color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* ---------- Responsive helpers ---------- */
+/* 16px inputs stop iOS Safari from zooming in when a field is focused */
+@media (max-width: 767px) {
+  input[type="text"],
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* bigger touch targets on phones / tablets */
+@media (pointer: coarse) {
+  .range-input {
+    height: 8px;
+  }
+  .range-input::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+  }
+  .range-input::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+  }
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+/* very small phones */
+@media (max-width: 360px) {
+  html {
+    font-size: 15px;
+  }
 }
 
 /* ---------- Card helpers (used inside exported templates) ---------- */

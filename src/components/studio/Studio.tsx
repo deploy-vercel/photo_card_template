@@ -31,12 +31,12 @@ export function Studio() {
   }, [status, clearStatus]);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col">
       <StudioHeader s={s} />
 
-      {/* controls | preview | templates (stacks on small screens) */}
+      {/* mobile: stacked · tablet: 2-col controls · laptop: controls | preview · desktop: controls | preview | templates */}
       <div className="mx-auto grid w-full max-w-[1800px] flex-1 gap-4 px-3 pb-16 pt-4 sm:px-5 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)_400px] xl:gap-5 2xl:grid-cols-[360px_minmax(0,1fr)_440px]">
-        <aside className="studio-scroll order-2 space-y-4 lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-[76px] lg:max-h-[calc(100vh-92px)] lg:self-start lg:overflow-y-auto lg:pr-1 xl:row-span-1">
+        <aside className="studio-scroll order-2 flex min-w-0 flex-col gap-4 md:grid md:grid-cols-2 md:items-start lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-[76px] lg:flex lg:max-h-[calc(100dvh-92px)] lg:self-start lg:overflow-y-auto lg:pr-1 xl:row-span-1">
           <ControlsPanel s={s} />
         </aside>
 
@@ -81,7 +81,7 @@ export function Studio() {
       </footer>
 
       {s.status && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-4">
+        <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 flex justify-center px-4">
           <p
             role="status"
             className={`pointer-events-auto rounded-xl px-4 py-3 text-sm font-semibold shadow-2xl backdrop-blur ${

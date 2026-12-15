@@ -11,7 +11,7 @@ export function TemplatesPanel({ s }: { s: StudioState }) {
   const allChecked = s.checked.size === s.templates.length;
   const busy = s.busyId !== null;
   return (
-    <div className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.035] xl:max-h-[calc(100vh-92px)]">
+    <div className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.035] xl:max-h-[calc(100dvh-92px)]">
       <div className="space-y-3 border-b border-white/10 p-4">
         <div className="flex items-end justify-between gap-2">
           <div>

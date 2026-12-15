@@ -11,9 +11,9 @@ export function StudioHeader({ s }: { s: StudioState }) {
   const activeBusy = s.busyId === s.activeTemplate.id;
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080b10]/80 backdrop-blur-xl">
-      <div className="mx-auto flex w-full max-w-[1800px] items-center justify-between gap-3 px-3 py-3 sm:px-5">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-sky-500 text-xl font-bold text-slate-950 shadow-lg shadow-emerald-500/30">
+      <div className="mx-auto flex w-full max-w-[1800px] items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-5 sm:py-3">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-sky-500 text-lg font-bold text-slate-950 shadow-lg shadow-emerald-500/30 sm:h-10 sm:w-10 sm:text-xl">
             ফ
           </div>
           <div className="min-w-0">
@@ -43,10 +43,17 @@ export function StudioHeader({ s }: { s: StudioState }) {
             type="button"
             onClick={() => s.download([s.activeTemplate.id])}
             disabled={busy}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-sky-400 px-4 py-2 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-sky-400 px-3 py-2 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70 sm:gap-2 sm:px-4"
           >
             {activeBusy ? <Spinner /> : <DownloadIcon />}
-            <span>{activeBusy ? "তৈরি হচ্ছে…" : "ডাউনলোড PNG"}</span>
+            <span>
+              {activeBusy ? "তৈরি হচ্ছে…" : (
+                <>
+                  <span className="sm:hidden">PNG</span>
+                  <span className="hidden sm:inline">ডাউনলোড PNG</span>
+                </>
+              )}
+            </span>
           </button>
         </div>
       </div>

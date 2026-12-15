@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
 import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
 
@@ -8,13 +9,24 @@ export const metadata: Metadata = {
     "নিজের ছবি, নাম ও বার্তা দিয়ে পেশাদার মানের বাংলা নির্বাচনী ফটোকার্ড তৈরি করুন এবং উচ্চ রেজোলিউশনের PNG ডাউনলোড করুন।",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#080b10",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="bn"
       className={`${fontVariables} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      {/* suppressHydrationWarning: browser extensions often inject attributes into <body> */}
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }
